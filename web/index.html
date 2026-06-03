@@ -1,0 +1,143 @@
+<html>
+    <head>
+        <title>Formulario con crud</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="estilo.css" media="screen"/>
+
+        <script>
+            function validar(){
+            var nom = document.getElementById("nombre");
+            var ape = document.getElementById("apellido");
+            var c = document.getElementById("combo");
+            var seleccionados = document.querySelectorAll('input[name="Idiomas"]:checked');
+            let lista = [];
+
+            seleccionados.forEach(function(cb) {
+                lista.push(cb.value);
+            });
+            var matu = document.getElementById("Matutino");
+            var vesp = document.getElementById("Vespertino");
+            var turnin;
+            var beca = document.getElementById("dato2");
+            var ing = document.getElementById("Ing");
+            var it = document.getElementById("Ita");
+            var fr = document.getElementById("Fra");
+            var al = document.getElementById("Ale");
+            var letras = c.options[c.selectedIndex].value;
+            if(nom.value ===''){
+                alert('Inserta tu nombre.');
+                nom.focus();
+                return false;
+            }
+            if(ape.value ===''){
+                alert('Ingresa tu apellido');
+                ape.focus();
+                return false;
+            }
+            if(letras ==="nada"){
+                alert('Selecciona alguna opción.');
+                c.focus();
+                return false;
+            }
+            if(!(ing.checked|| it.checked || fr.checked || al.checked)){
+                alert('Selecciona algun idioma');
+                return false;
+            }
+            if(!(matu.checked || vesp.checked)){
+                alert('Ingresa tu turno.');
+                return false;
+            }
+            if(matu.checked){
+                turnin= "Turno: Matutino";
+            }
+            if(vesp.checked){
+                turnin = "Turno: Vespertino";
+            }
+            if(beca.value ===''){
+                alert('Ingresa el valor de tu beca');
+                beca.focus();
+                return false;
+                
+            }
+            alert("Completado \n" + nom.value + ' ' +
+                    ape.value+" " + letras + "\n" + "Idiomas: " + lista + "\n" + turnin +
+                    "\n" + "Beca: " + beca.value );
+        }
+        function apunta(){ //funcion para que al correr el programa, apunte al apartado
+            document.getElementById("nombre").focus();
+        }
+        function Enteros(e){
+            var letras = "0123456789.";
+                    
+            var x = e.which || e.keyCode;
+            var letra = String.fromCharCode(x);
+            var n = letras.indexOf(letra);
+            if( n===-1){
+                    return false;
+                }
+                if (letra === ".") {
+                    var valor = e.target.value;
+                    if (valor.indexOf(".") !== -1) {
+                    return false; // ya hay un punto
+                }
+                return true;
+                }
+            
+        }
+        
+        </script>
+    </head>
+    <body onload="apunta()">
+        <div class="principal">
+            <form action="altas.jsp" method="post" name="formu">
+                <div class="imagen">
+                    <img src="descarga.png" alt="login" name="login" align="center"/>
+                </div>
+                <br>
+                
+                Nombre <input type="text" name="nombre" id="nombre">
+                <br><br>
+                
+                Apellido <input type="text" name="apellido" id="apellido">
+                <br><br>
+                
+                <select name="carrera" id="combo">
+                    <option value="nada"> Selecciona alguna opcion</option>
+                    <option value="Programación"> Programación </option>
+                    <option value="Mecatrónica"> Mecatrónica </option>
+                    <option value="Sistemas"> Sistemas </option>
+                </select>
+                <br><br>
+                
+                Idiomas<br> 
+                <label><input type="checkbox" name="Idiomas" value="Inglés" id="Ing">Inglés</label>
+                <label><input type="checkbox" name="Idiomas" value="Italiano" id="Ita">Italiano</label>
+                <label><input type="checkbox" name="Idiomas" value="Francés" id="Fra">Francés</label>
+                <label><input type="checkbox" name="Idiomas" value="Alemán" id="Ale">Alemán</label>
+                <br><br>
+                
+                Matutino <input type="radio" name="op" id="Matutino" value="Matutino">
+                Vespertino <input type="radio" name="op" id="Vespertino" value="Vespertino">
+                <br>
+                
+                Beca <input type="text" name="beca" onkeypress="return Enteros(event);" id="beca">
+                <br><br>
+                
+                <input type="button" class="boton"  name="valida" value="Validar" onclick="validar()">
+                <br><br>
+                
+                ID <input type="text" name="id" name="id" onkeypress="return Enteros(event);">
+                <br><br>
+                
+                <input type="submit" class="boton" value="Agregar" name="agregar" />
+                <input type="submit" class="boton" value="Consultar" name="consultar" />
+                <input type="submit" class="boton" value="Actualizar" name="actualizar" />
+                <input type="submit" class="boton" value="Eliminar" name="eliminar" />
+                <input type="submit" class="boton" value="Ver todo" name="todo" />
+                <br><br>
+                
+            </form>
+        </div>
+    </body>
+</html>

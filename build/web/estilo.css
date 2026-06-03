@@ -1,0 +1,64 @@
+
+.principal{
+    font-family: inherit;
+    background: palevioletred;
+    position: relative; 
+    border-radius: 20px;
+    padding: 100px;
+    padding-top: 60px;
+    text-align: justify;
+    width: 25%;
+    height: 70%;
+}
+
+.principal input[type="text"] {
+    border-radius: 5px;
+}
+
+/*dando forma y aspecto visual*/
+body{
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-size: 20px;
+}
+
+.login {
+    height: 200px;
+    width: 200px;
+}
+
+.imagen {
+    text-align: center;
+}
+
+.boton{
+
+    width:15%;
+    padding:15px;
+
+    border:none;
+    border-radius:10px;
+
+    background:white;
+
+    color: blueviolet;
+
+    font-size:10px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.boton:hover {
+    transform:translateY(-3px);
+
+    background:#e8f0ff;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.25);
+}
